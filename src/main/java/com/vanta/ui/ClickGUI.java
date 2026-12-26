@@ -12,6 +12,7 @@ import java.util.List;
 public class ClickGUI {
     public static boolean open = false;
     public static boolean snowEnabled = true;
+    public static boolean clicked = false;
 
     private static Category currentCategory = Category.COMBAT;
     private static Module expandedModule = null;
@@ -34,9 +35,14 @@ public class ClickGUI {
     private static void initSnow() {
         if (initialized) return;
         initialized = true;
-        for (int i = 0; i < 80; i++) {
-            snowflakes.add(new Snowflake());
-        }
+        for (int i = 0; i < 80; i++) snowflakes.add(new Snowflake());
+    }
+
+    private static void border(DrawContext ctx, int x, int y, int w, int h, int color) {
+        ctx.fill(x, y, x + w, y + 1, color);
+        ctx.fill(x, y + h - 1, x + w, y + h, color);
+        ctx.fill(x, y, x + 1, y + h, color);
+        ctx.fill(x + w - 1, y, x + w, y + h, color);
     }
 
     public static void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
@@ -47,36 +53,28 @@ public class ClickGUI {
 
         initSnow();
 
-        // Фон
         ctx.fill(0, 0, w, h, 0x66000000);
 
-        // Снег
         if (snowEnabled) {
             for (Snowflake s : snowflakes) s.render(ctx, w, h);
         }
 
-        // Основная панель
         int panelW = 520;
         int panelH = 380;
         int px = (w - panelW) / 2;
         int py = (h - panelH) / 2;
 
-        // Полупрозрачный фон панели (стекло)
         ctx.fill(px, py, px + panelW, py + panelH, 0xCC151821);
-        // Обводка
-        ctx.fill(px, py, px + panelW, py + 1, 0xFF7C5CFF);ctx.fill(px, py + panelH - 1, px + panelW, py + panelH, 0xFF7C5CFF);ctx.fill(px, py, px + 1, py + panelH, 0xFF7C5CFF);ctx.fill(px + panelW - 1, py, px + panelW, py + panelH, 0xFF7C5CFF);;
+        border(ctx, px, py, panelW, panelH, 0xFF7C5CFF);
 
-        // Заголовок
         ctx.drawTextWithShadow(mc.textRenderer, "§d§lVANTA §7Client", px + 16, py + 12, 0xFFFFFF);
         ctx.drawTextWithShadow(mc.textRenderer, "§7Right Shift — закрыть", px + panelW - 150, py + 12, 0xAAAAAA);
 
-        // Вкладки категорий
         int tabX = px + 16;
         int tabY = py + 40;
         for (Category cat : Category.values()) {
             boolean active = cat == currentCategory;
             String name = cat.name().charAt(0) + cat.name().substring(1).toLowerCase();
-            int color = active ? 0x7C5CFF : 0x505060;
             ctx.fill(tabX, tabY, tabX + 92, tabY + 24, active ? 0xEE7C5CFF : 0xAA1A1D28);
             ctx.drawTextWithShadow(mc.textRenderer, name, tabX + 12, tabY + 8, 0xFFFFFF);
             if (mouseX >= tabX && mouseX <= tabX + 92 && mouseY >= tabY && mouseY <= tabY + 24 && clicked) {
@@ -87,7 +85,6 @@ public class ClickGUI {
             tabX += 98;
         }
 
-        // Список модулей категории
         int listX = px + 16;
         int listY = py + 80;
         int modIndex = 0;
@@ -95,9 +92,8 @@ public class ClickGUI {
             if (m.getCategory() != currentCategory) continue;
             int by = listY + modIndex * 26;
 
-            // Кнопка модуля
             ctx.fill(listX, by, listX + 220, by + 22, m.isEnabled() ? 0xEE5F3DFF : 0xAA1A1D28);
-            ctx.fill(listX, by, listX + 220, by + 1, m.isEnabled();ctx.fill(listX, by + 22 - 1, listX + 220, by + 22, m.isEnabled();ctx.fill(listX, by, listX + 1, by + 22, m.isEnabled();ctx.fill(listX + 220 - 1, by, listX + 220, by + 22, m.isEnabled(); ? 0xFF9B7BFF : 0xFF333340);
+            border(ctx, listX, by, 220, 22, m.isEnabled() ? 0xFF9B7BFF : 0xFF333340);
             ctx.drawTextWithShadow(mc.textRenderer, m.getName(), listX + 8, by + 7, 0xFFFFFF);
 
             if (mouseX >= listX && mouseX <= listX + 220 && mouseY >= by && mouseY <= by + 22 && clicked) {
@@ -105,11 +101,10 @@ public class ClickGUI {
                 playSound();
             }
 
-            // Кнопка настроек (если есть)
             if (!m.getSettings().isEmpty()) {
                 int sx = listX + 226;
                 ctx.fill(sx, by, sx + 60, by + 22, 0xAA1A1D28);
-                ctx.fill(sx, by, sx + 60, by + 1, 0xFF333340);ctx.fill(sx, by + 22 - 1, sx + 60, by + 22, 0xFF333340);ctx.fill(sx, by, sx + 1, by + 22, 0xFF333340);ctx.fill(sx + 60 - 1, by, sx + 60, by + 22, 0xFF333340);;
+                border(ctx, sx, by, 60, 22, 0xFF333340);
                 ctx.drawTextWithShadow(mc.textRenderer, "⚙", sx + 24, by + 6, 0xFFAAAAAA);
                 if (mouseX >= sx && mouseX <= sx + 60 && mouseY >= by && mouseY <= by + 22 && clicked) {
                     expandedModule = (expandedModule == m) ? null : m;
@@ -119,12 +114,11 @@ public class ClickGUI {
             modIndex++;
         }
 
-        // Настройки выбранного модуля
         if (expandedModule != null) {
             int settingsX = px + 300;
             int settingsY = py + 80;
             ctx.fill(settingsX, settingsY, settingsX + 200, py + panelH - 24, 0xBB1A1D28);
-            ctx.fill(settingsX, settingsY, settingsX + 200, settingsY + 1, 0xFF7C5CFF);ctx.fill(settingsX, settingsY + panelH - 104 - 1, settingsX + 200, settingsY + panelH - 104, 0xFF7C5CFF);ctx.fill(settingsX, settingsY, settingsX + 1, settingsY + panelH - 104, 0xFF7C5CFF);ctx.fill(settingsX + 200 - 1, settingsY, settingsX + 200, settingsY + panelH - 104, 0xFF7C5CFF);;
+            border(ctx, settingsX, settingsY, 200, panelH - 104, 0xFF7C5CFF);
             ctx.drawTextWithShadow(mc.textRenderer, "§d" + expandedModule.getName(), settingsX + 10, settingsY + 8, 0xFFFFFF);
 
             int sy = settingsY + 28;
@@ -153,11 +147,8 @@ public class ClickGUI {
             }
         }
 
-        // Обработка клика (сбрасываем)
         clicked = false;
     }
-
-    public static boolean clicked = false;
 
     public static void onMouseClick(int button) {
         if (open && button == 0) clicked = true;
