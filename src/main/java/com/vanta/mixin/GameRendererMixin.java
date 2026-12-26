@@ -15,6 +15,6 @@ public class GameRendererMixin {
     private void onRender(DrawContext ctx, float tickDelta, long startTime, boolean tick, CallbackInfo ci) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc == null || mc.currentScreen != null) return;
-        ClickGUI.render(ctx, mc.mouse.getX(), mc.mouse.getY(), tickDelta);
+        ClickGUI.render(ctx, (int) mc.mouse.getX(), (int) mc.mouse.getY(), tickDelta);
     }
 }

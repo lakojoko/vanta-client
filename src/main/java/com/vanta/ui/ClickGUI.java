@@ -64,7 +64,7 @@ public class ClickGUI {
         // Полупрозрачный фон панели (стекло)
         ctx.fill(px, py, px + panelW, py + panelH, 0xCC151821);
         // Обводка
-        ctx.drawBorder(px, py, panelW, panelH, 0xFF7C5CFF);
+        ctx.fill(px, py, px + panelW, py + 1, 0xFF7C5CFF);ctx.fill(px, py + panelH - 1, px + panelW, py + panelH, 0xFF7C5CFF);ctx.fill(px, py, px + 1, py + panelH, 0xFF7C5CFF);ctx.fill(px + panelW - 1, py, px + panelW, py + panelH, 0xFF7C5CFF);;
 
         // Заголовок
         ctx.drawTextWithShadow(mc.textRenderer, "§d§lVANTA §7Client", px + 16, py + 12, 0xFFFFFF);
@@ -97,7 +97,7 @@ public class ClickGUI {
 
             // Кнопка модуля
             ctx.fill(listX, by, listX + 220, by + 22, m.isEnabled() ? 0xEE5F3DFF : 0xAA1A1D28);
-            ctx.drawBorder(listX, by, 220, 22, m.isEnabled() ? 0xFF9B7BFF : 0xFF333340);
+            ctx.fill(listX, by, listX + 220, by + 1, m.isEnabled();ctx.fill(listX, by + 22 - 1, listX + 220, by + 22, m.isEnabled();ctx.fill(listX, by, listX + 1, by + 22, m.isEnabled();ctx.fill(listX + 220 - 1, by, listX + 220, by + 22, m.isEnabled(); ? 0xFF9B7BFF : 0xFF333340);
             ctx.drawTextWithShadow(mc.textRenderer, m.getName(), listX + 8, by + 7, 0xFFFFFF);
 
             if (mouseX >= listX && mouseX <= listX + 220 && mouseY >= by && mouseY <= by + 22 && clicked) {
@@ -109,7 +109,7 @@ public class ClickGUI {
             if (!m.getSettings().isEmpty()) {
                 int sx = listX + 226;
                 ctx.fill(sx, by, sx + 60, by + 22, 0xAA1A1D28);
-                ctx.drawBorder(sx, by, 60, 22, 0xFF333340);
+                ctx.fill(sx, by, sx + 60, by + 1, 0xFF333340);ctx.fill(sx, by + 22 - 1, sx + 60, by + 22, 0xFF333340);ctx.fill(sx, by, sx + 1, by + 22, 0xFF333340);ctx.fill(sx + 60 - 1, by, sx + 60, by + 22, 0xFF333340);;
                 ctx.drawTextWithShadow(mc.textRenderer, "⚙", sx + 24, by + 6, 0xFFAAAAAA);
                 if (mouseX >= sx && mouseX <= sx + 60 && mouseY >= by && mouseY <= by + 22 && clicked) {
                     expandedModule = (expandedModule == m) ? null : m;
@@ -124,7 +124,7 @@ public class ClickGUI {
             int settingsX = px + 300;
             int settingsY = py + 80;
             ctx.fill(settingsX, settingsY, settingsX + 200, py + panelH - 24, 0xBB1A1D28);
-            ctx.drawBorder(settingsX, settingsY, 200, panelH - 104, 0xFF7C5CFF);
+            ctx.fill(settingsX, settingsY, settingsX + 200, settingsY + 1, 0xFF7C5CFF);ctx.fill(settingsX, settingsY + panelH - 104 - 1, settingsX + 200, settingsY + panelH - 104, 0xFF7C5CFF);ctx.fill(settingsX, settingsY, settingsX + 1, settingsY + panelH - 104, 0xFF7C5CFF);ctx.fill(settingsX + 200 - 1, settingsY, settingsX + 200, settingsY + panelH - 104, 0xFF7C5CFF);;
             ctx.drawTextWithShadow(mc.textRenderer, "§d" + expandedModule.getName(), settingsX + 10, settingsY + 8, 0xFFFFFF);
 
             int sy = settingsY + 28;
