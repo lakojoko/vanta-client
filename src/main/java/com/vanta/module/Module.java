@@ -10,13 +10,19 @@ public abstract class Module {
     protected final List<Setting> settings = new ArrayList<>();
 
     public Module(String name, Category category) {
-        this.name = name; this.category = category;
+        this.name = name;
+        this.category = category;
     }
 
     public String getName() { return name; }
     public Category getCategory() { return category; }
     public boolean isEnabled() { return enabled; }
-    public void setEnabled(boolean e) { if (enabled != e) { enabled = e; onToggle(); } }
+    public void setEnabled(boolean e) {
+        if (enabled != e) {
+            enabled = e;
+            onToggle();
+        }
+    }
     public void toggle() { setEnabled(!enabled); }
     protected void onToggle() {}
     public void onTick() {}
@@ -27,9 +33,16 @@ public abstract class Module {
         public final String name;
         public Object value;
         public final Object min, max, step;
+
         public Setting(String name, Object v, Object mn, Object mx, Object st) {
-            this.name = name; this.value = v; this.min = mn; this.max = mx; this.step = st;
+            this.name = name;
+            this.value = v;
+            this.min = mn;
+            this.max = mx;
+            this.step = st;
         }
-        public Setting(String name, Object v) { this(name, v, null, null, null); }
+        public Setting(String name, Object v) {
+            this(name, v, null, null, null);
+        }
     }
 }
