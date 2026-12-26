@@ -1,5 +1,9 @@
 package com.vanta.module.combat;
 
+import com.vanta.module.Module;
+import com.vanta.module.Module.Setting;
+import com.vanta.module.Category;
+
 import com.vanta.module.*;
 import net.minecraft.client.MinecraftClient;
 
