@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "vanta",
+  "version": "1.0.0",
+  "name": "Vanta Client",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.vanta.VantaClient"]
+  },
+  "mixins": ["vanta.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "fabric-api": "*"
+  }
+}
